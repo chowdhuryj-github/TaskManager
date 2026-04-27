@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title> Task Manager </title>
+        <link rel="stylesheet" href="index.css">
+        <style>
+             @import url('https://fonts.googleapis.com/css2?family=Happy+Monkey&display=swap');
+        </style>
+    </head>
+
+
+    <body>
+
+        <div class="ui-box">
+
+            <!-- the title box -->
+            <div class="title-bar">
+                <div class="title">Task Manager</div>
+                <div class="window-controls">
+                    <button id="minimize-button"> - </button>
+                    <button id="maximize-button"> ! </button>
+                    <button id="close-button"> o </button>
+                </div>
+            </div>
+
+            <div class="container-one">
+
+                <!-- the logo box -->
+                <div class="logo-box"> 
+                    <div class="text"> The Fox & The Leaf <br> Company</div> 
+                    <img src="logo.jpg" alt="logo">
+                </div>
+
+                <!-- the create group button -->
+                <div class="yellow-box">
+                    <div class="white-box">
+                        <button id="add-button">+</button>
+                        <span id="span-text">Create Group</span>
+                    </div>
+                </div>
+
+                <!-- the create task group -->
+                <div id="groups-container"></div>
+
+            </div>
+
+            <div class="footer">
+                <button id="task-view">1</button>
+                <button id="calendar-view">2</button>
+                <button id="filter-view">3</button>
+                <span>By Salvin!</span>
+            </div>
+
+        </div>
+
+    </body>
+
+    <script src="render.js"></script>
+
+</html>

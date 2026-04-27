@@ -1,0 +1,68 @@
+
+const createTaskItem = require("./taskItem")
+
+// function for creating task groups
+function createTaskGroup(container) {
+
+    // create remove button
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "-";
+    removeButton.classList.add("remove-button");
+
+    // a create task item button
+    const addItemButton = document.createElement("button");
+    addItemButton.textContent = "Add";
+    addItemButton.classList.add("add-item-button");
+
+    // create new div
+    const taskBox = document.createElement("div");
+    taskBox.classList.add("task-box");
+
+    // create div for buttons and heading
+    const headerDiv = document.createElement("div");
+    headerDiv.classList.add("header-div");
+
+    // create separator div
+    const divider = document.createElement("hr");
+    divider.classList.add("yellow-divider");
+
+    // a container for tasks
+    const tasksContainer = document.createElement("div");
+    tasksContainer.classList.add("tasks-container");
+
+    // create text
+    const text = document.createElement("span");
+    text.textContent = "Task Collection";
+    text.style.fontSize = "17px";
+
+    // allow user to change the task collection name
+    text.addEventListener("click", () => {
+        text.contentEditable = true;
+        text.focus();
+    });
+
+    // event listener for the remove button
+    removeButton.addEventListener("click", () => {
+        taskBox.remove();
+    });
+
+    // event listener for the task item button
+    addItemButton.addEventListener("click", () => {
+
+        // pass container to creating task items
+        createTaskItem(tasksContainer);
+    });
+
+    // adding things up all together
+    headerDiv.appendChild(removeButton);
+    headerDiv.appendChild(text);
+    headerDiv.appendChild(addItemButton);
+
+    taskBox.appendChild(headerDiv);
+    taskBox.appendChild(divider);
+    taskBox.appendChild(tasksContainer);
+    container.appendChild(taskBox);
+
+}
+
+module.exports = createTaskGroup;

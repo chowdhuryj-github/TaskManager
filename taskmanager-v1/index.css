@@ -1,0 +1,771 @@
+
+* {
+    box-sizing: border-box;
+}
+
+
+
+html body {
+    font-family: "Happy Monkey", sans-serif;
+    height: 100%;
+    margin: 8px;        
+    overflow: hidden;
+}
+
+.ui-box {
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    height: calc(100vh - 16px);
+    overflow: hidden;
+    padding-bottom: 5px;
+}
+
+.title-bar {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color:#C99700;
+    font-size: 20px;
+    font-weight: bold;
+
+    height: 30px;
+    width: 100%;
+    background-color: #F4D35E;
+    border-radius: 15px;
+    padding: 0 10px;
+
+    -webkit-app-region: drag;
+
+}
+
+.window-controls {
+    background-color: none;
+    display: flex;
+    gap: 5px;
+}
+
+#minimize-button {
+
+    display: flex; 
+    align-items: center;      
+    justify-content: center;
+
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+
+    background-color: #C62839;
+    color: #4A0F1C;
+    border: none;
+    border-radius: 15px;
+    font-size: 20px; 
+    
+    height: 23px;
+    width: 23px;
+
+    transition: transform 0.2s ease;
+    -webkit-app-region: no-drag;
+
+}
+
+#minimize-button:hover {
+    transform: scale(1.1);
+}
+
+#minimize-button:active {
+    transform: scale(0.95);
+}
+
+#maximize-button {
+
+    display: flex; 
+    align-items: center;      
+    justify-content: center;
+
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+
+    background-color: #1BBF5A;
+    color: #1F4D3A;
+    border: none;
+    border-radius: 15px;
+    font-size: 16px; 
+    
+    height: 23px;
+    width: 23px;
+
+    transition: transform 0.2s ease;
+    -webkit-app-region: no-drag;
+
+}
+
+#maximize-button:hover {
+    transform: scale(1.1);
+}
+
+#maximize-button:active {
+    transform: scale(0.95);
+}
+
+#close-button {
+
+    display: flex; 
+    align-items: center;      
+    justify-content: center;
+
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+
+    background-color: #6B28E1;
+    color: #2E1A47;
+    border: none;
+    border-radius: 10px;
+    font-size: 20px; 
+    
+    height: 23px;
+    width: 23px;
+
+    transition: transform 0.2s ease;
+    -webkit-app-region: no-drag;
+
+}
+
+#close-button:hover {
+    transform: scale(1.1);
+}
+
+#close-button:active {
+    transform: scale(0.95);
+}
+
+#span-text {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.text {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.container-one {
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex: 1;             
+    overflow: hidden;
+
+}
+
+.logo-box {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-size: 21px;
+
+    background-color: #FFFFFF;
+
+    border: 2px solid #000000;
+    border-color: #000000;
+    border-radius: 10px;
+    border-width: 1px;
+
+    padding: 10px;
+
+}
+
+.logo-box img {
+    width: 60px;
+}
+
+.yellow-box {
+
+    background-color: #F4D35E;
+    height: 52px;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+}
+
+.white-box {
+
+    background-color: #FFFFFF;
+    height: 36px;
+    width: 90%;
+    border-radius: 10px;  
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+
+    gap: 10px;
+    padding-left: 10px;
+
+}
+
+.white-box button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F4D35E;
+    color: #C99700;
+    font-size: 30px;
+
+    height: 23px;
+    width: 23px;
+
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.2s ease; 
+
+}
+
+.white-box button:hover {
+    transform: scale(1.1);
+}
+
+.white-box button:active {
+    transform: scale(0.95);
+}
+
+.white-box span {
+    color: #F4D35E;
+    font-size: 21px;
+}
+
+#groups-container {
+
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: column;
+
+    padding-top: 10px;
+    gap: 10px;
+
+    flex: 1;
+    overflow-y: auto;
+
+}
+
+.importance-button {
+
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #1BBF5A;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #1F4D3A;
+    font-size: 14px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;
+
+}
+
+.importance-button:hover {
+    transform: scale(1.1);
+}
+
+.importance-button:active {
+    transform: scale(0.95);
+}
+
+.task-box {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+
+    gap: 1px;
+
+    background-color: #FFFFFF;
+
+    width: 100%;
+
+    border: none;
+    border-radius: 10px;
+    border-width: 1px;
+
+    font-size: 18px;
+    font-weight: bold;
+    color: #000000;
+    padding: 10px;
+
+}
+
+.remove-button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #C62839;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #4A0F1C;
+    font-size: 20px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;   
+
+}
+
+.remove-button:hover {
+    transform: scale(1.1);
+}
+
+.remove-button:active {
+    transform: scale(0.95);
+}
+
+.header-div {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 5px;
+    width: 100%;
+}
+
+.yellow-divider {
+    border: none;
+    height: 2px;
+    background-color: #F4D35E;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.add-item-button {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F4D35E;
+    border: none;
+    border-radius: 10px;
+
+    margin-left: auto;
+    color: #FFFFFF;
+    font-size: 15px; 
+    font-weight: bold; 
+
+    font-family: "Happy Monkey", sans-serif;
+    transition: transform 0.2s ease;  
+    line-height: 1;   
+
+    padding: 4px 10px;             
+    width: auto;                  
+    height: auto;
+
+}
+
+.add-item-button:hover {
+    transform: scale(1.1);
+}
+
+.add-item-button:active {
+    transform: scale(0.95);
+}
+
+.tasks-container {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+
+}
+
+.task-div {
+
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    flex-direction: column;
+    width: 100%;
+    gap: 5px;
+
+}
+
+.tag-div {
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow-x: auto;
+
+    flex-wrap: nowrap;
+    overflow: hidden;
+    flex-direction: row;
+    gap: 5px;
+
+}
+
+.tag-label {
+
+    border: 2px dashed #286BE1;
+    border-radius: 10px;
+
+    font: #1D3054;
+    font-size: 12px;
+    padding: 5px;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+
+}
+
+.tag-label[contenteditable="true"]:focus {
+    outline: none;
+    padding: 5px; 
+}
+
+.add-tag-button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+
+    padding-top: 5px;
+
+    border: 2px solid #286BE1;
+    color: #1D3054;
+    height: 23px;
+    width: 23px;
+    
+    font-size: 20px;
+    transition: transform 0.15s ease;
+
+}
+
+.hidden-add-tag {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+
+    padding-top: 5px;
+
+    border: 2px solid #FFFFFF;
+    height: 23px;
+    width: 23px;
+    
+    color: #FFFFFF;
+    font-size: 20px;
+    transition: transform 0.15s ease; 
+
+}
+
+.remove-tag-button {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #C62839;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #4A0F1C;
+    font-size: 20px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;
+}
+
+.remove-tag-button:hover {
+    transform: scale(0.9);
+}
+
+.remove-tag-button:active {
+    transform: scale(0.95);
+}
+
+.hidden-remove-tag {
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #FFFFFF;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #FFFFFF;
+    font-size: 20px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;
+}
+
+
+
+
+.item-div {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 5px;
+    width: 100%;
+}
+
+.check-button {
+
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+
+    padding-top: 5px;
+
+    border: 2px solid #F4D35E;
+    height: 23px;
+    width: 23px;
+
+    transition: transform 0.15s ease;
+
+}
+
+.clicked-check-button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F4D35E;
+    border: none;
+    border-radius: 10px;
+
+    padding-top: 5px;
+
+    border: 2px solid #F4D35E;
+    height: 23px;
+    width: 23px;
+
+    color: white;
+    font-size: 25px;
+
+    transition: transform 0.15s ease;
+
+}
+
+.check-button:hover,
+.clicked-check-button:hover,
+.add-tag-button:hover {
+    transform: scale(1.1);
+}
+
+.check-button:active,
+.clicked-check-button:hover,
+.add-tag-button:hover {
+    transform: scale(0.95);
+}
+
+
+.remove-item-button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #C62839;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #4A0F1C;
+    font-size: 20px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;  
+
+}
+
+.remove-item-button:hover {
+    transform: scale(1.1);
+}
+
+.remove-item-button:active {
+    transform: scale(0.95);
+}
+
+
+
+[contenteditable="true"]:focus {
+    padding: 3px;
+    outline: 2px solid #F4D35E;  
+    border-radius: 5px;
+}
+
+.footer {
+
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    color:#C99700;
+    font-size: 20px;
+    font-weight: bold;
+
+    height: 30px;
+    width: 100%;
+    background-color: #F4D35E;
+    border-radius: 10px;
+    padding: 0 10px;
+
+    gap: 5px;
+
+}
+
+#task-view {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #C99700;
+    border: none;
+    border-radius: 10px;
+
+    padding-top: 5px;
+    color: #FFFFFF;
+
+    border: none;
+    height: 23px;
+    width: 23px;
+    font-size: 18px;
+    font-weight: bold;
+
+    font-family: "Happy Monkey", sans-serif;
+    transition: transform 0.15s ease;
+
+}
+
+#calendar-view, #filter-view {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+
+    padding-top: 5px;
+    color: #C99700;
+
+    border: none;
+    height: 23px;
+    width: 23px;
+    font-size: 18px;
+    font-weight: bold;
+
+    font-family: "Happy Monkey", sans-serif;
+    transition: transform 0.15s ease;
+
+}
+
+#task-view:hover, #calendar-view:hover, #filter-view:hover {
+    transform: scale(1.1);
+}
+
+#task-view:active, #calendar-view:active, #filter-view:active {
+    transform: scale(0.95);
+}
+
+
+
+
+.footer span {
+    margin-left: auto;
+}
+
+/* the whole scrollbar */
+#groups-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* background */
+#groups-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* draggable part */
+#groups-container::-webkit-scrollbar-thumb {
+    background-color: #F4D35E;
+    border-radius: 10px;
+}
+
+/* hover effect */
+#groups-container::-webkit-scrollbar-thumb:hover {
+    background-color: #C99700;
+}
+
+button:focus {
+    outline: none;
+}
+
+.item-text {
+    font-size: 15px;
+}
+
+.strikethrough {
+
+    text-decoration: line-through;
+    text-decoration-thickness: 3px;
+
+    color: grey;
+
+}
