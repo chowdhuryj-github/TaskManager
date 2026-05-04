@@ -34,6 +34,17 @@ function createTaskGroup(container) {
     const text = document.createElement("span");
     text.textContent = "Task Collection";
     text.style.fontSize = "17px";
+    text.style.overflow = "hidden";
+    text.style.whiteSpace = "nowrap";
+    text.style.textOverflow = "clip";
+    text.style.maxWidth = "220px";
+    text.style.paddingBottom = "2px";
+
+    // jump to beginning of text when overflow happens
+    text.addEventListener("blur", () => {
+        text.scrollLeft = 0; 
+    });
+    
 
     // allow user to change the task collection name
     text.addEventListener("click", () => {
@@ -41,16 +52,30 @@ function createTaskGroup(container) {
         text.focus();
     });
 
+
     // event listener for the remove button
     removeButton.addEventListener("click", () => {
-        taskBox.remove();
+        taskBox.classList.add("removing");
+
+        setTimeout(() => {
+            taskBox.remove();
+
+            // save updated data
+            window.saveData();
+
+            // refresh view 2
+            window.refreshView2();
+        }, 200);
     });
+
 
     // event listener for the task item button
     addItemButton.addEventListener("click", () => {
 
         // pass container to creating task items
         createTaskItem(tasksContainer);
+        window.saveData();
+        
     });
 
     // adding things up all together
@@ -62,6 +87,12 @@ function createTaskGroup(container) {
     taskBox.appendChild(divider);
     taskBox.appendChild(tasksContainer);
     container.appendChild(taskBox);
+
+    requestAnimationFrame(() => {
+        taskBox.classList.add("show");
+    });
+
+    return taskBox;
 
 }
 

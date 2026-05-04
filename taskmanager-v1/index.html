@@ -20,7 +20,7 @@
                 <div class="title">Task Manager</div>
                 <div class="window-controls">
                     <button id="minimize-button"> - </button>
-                    <button id="maximize-button"> ! </button>
+                    <!-- <button id="maximize-button"> ! </button> -->
                     <button id="close-button"> o </button>
                 </div>
             </div>
@@ -42,14 +42,16 @@
                 </div>
 
                 <!-- the create task group -->
-                <div id="groups-container"></div>
+                <div id="view-1" class="view"></div>   <!-- tasks -->
+                <div id="view-2" class="view hidden"></div> <!-- blank -->
+                <div id="view-3" class="view hidden"></div> <!-- blank -->
 
             </div>
 
             <div class="footer">
-                <button id="task-view">1</button>
-                <button id="calendar-view">2</button>
-                <button id="filter-view">3</button>
+                <button id="task-view" class="view-button">1</button>
+                <button id="calendar-view" class="view-button">2</button>
+                <button id="filter-view" class="view-button">3</button>
                 <span>By Salvin!</span>
             </div>
 
