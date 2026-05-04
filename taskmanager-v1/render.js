@@ -68,7 +68,7 @@ calendarBtn.addEventListener("click", () => {
 
 filterBtn.addEventListener("click", () => {
 
-    
+
 
     switchView(view3);
     setActiveButton(filterBtn);
@@ -200,6 +200,11 @@ async function initializeApp() {
                 tagDiv.insertBefore(tag, removeTagButton);
                 tag.getBoundingClientRect();
                 tag.classList.add("show");
+
+                tag.addEventListener("click", () => {
+                    tag.contentEditable = true;
+                    tag.focus();
+                });
             });
 
             if (item.tags.length > 0) {

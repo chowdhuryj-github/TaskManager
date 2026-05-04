@@ -69,6 +69,15 @@ html body {
     gap: 5px;
 }
 
+.filter-box {
+
+    display: flex; 
+    align-items: center;      
+    justify-content: center;
+    gap: 5px;
+
+}
+
 #minimize-button {
 
     display: flex; 
@@ -358,11 +367,42 @@ html body {
 
 }
 
-.importance-button:hover {
+.importance-one-button,
+.importance-two-button,
+.importance-three-button {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px dashed #1BBF5A;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #1F4D3A;
+    font-size: 14px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;
+
+
+}
+
+
+.importance-button:hover,
+.importance-one-button:hover,
+.importance-two-button:hover,
+.importance-three-button:hover {
     transform: scale(1.1);
 }
 
-.importance-button:active {
+.importance-button:active,
+.importance-one-button:active,
+.importance-two-button:active,
+.importance-three-button:active {
     transform: scale(0.95);
 }
 
@@ -788,6 +828,29 @@ html body {
     transition: transform 0.15s ease;
 }
 
+.filter-tag-button {
+
+    font-family: "Happy Monkey", sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+
+    border: 2px dashed #286BE1;
+    color: #1D3054;
+    height: 23px;
+    width: auto;
+
+    font-size: 10px;
+    font-weight: bold;
+
+    transition: transform 0.15s ease;
+}
+
 .note-button {
 
     font-family: "Happy Monkey", sans-serif;
@@ -884,7 +947,8 @@ html body {
 .add-tag-button:hover,
 .time-button:hover,
 .tag-button:hover,
-.note-button:hover {
+.note-button:hover,
+.filter-tag-button:hover {
     transform: scale(1.1);
 }
 
@@ -895,7 +959,8 @@ html body {
 .add-tag-button:hover,
 .time-button:active,
 .tag-button:active,
-.note-button:active {
+.note-button:active,
+.filter-tag-button:active {
     transform: scale(0.95);
 }
 

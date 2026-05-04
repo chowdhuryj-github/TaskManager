@@ -180,6 +180,8 @@ function createTaskItem(tasksContainer) {
             tag.focus();
         });
 
+        window.saveData();
+
     });
 
     // button that should remove a tag
