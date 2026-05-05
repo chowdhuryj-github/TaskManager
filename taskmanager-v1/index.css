@@ -391,6 +391,48 @@ html body {
 
 }
 
+.importance-button-toggle {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #1BBF5A;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #1F4D3A;
+    font-size: 14px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;   
+
+}
+
+.filter-tag-button.tag-filter-button-toggle {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #286BE1;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: auto;
+
+    color: #1D3054;
+    font-size: 10px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;   
+
+}
+
 
 .importance-button:hover,
 .importance-one-button:hover,
@@ -1177,10 +1219,20 @@ button:focus {
 
 }
 
+
 .green-divider {
     border: none;
     height: 2px;
     background-color: #1BBF5A;
+    width: 100%;
+    margin: 2px 0;
+}
+
+
+.blue-divider {
+    border: none;
+    height: 2px;
+    background-color: #286BE1;
     width: 100%;
     margin: 2px 0;
 }
@@ -1211,17 +1263,68 @@ button:focus {
     margin: 2px 0;
 }
 
+.importance-div {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    color:#1BBF5A;
+    padding-left: 5px;
+    padding-top: 10px;
+    font-weight: bold;
+    width: 100%;
+    flex: 1;
+
+    padding-top: 15px;
+    font-size: 18px;
+
+    gap: 5px;
+
+}
+
+.tag-filter-div {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    color: #286BE1;
+    padding-left: 5px;
+    padding-top: 10px;
+    font-weight: bold;
+    width: 100%;
+    flex: 1;
+
+    padding-top: 15px;
+    font-size: 18px;
+
+    gap: 5px;
+
+}
+
 .items-container {
     flex: 1;
     overflow-y: auto;
     min-height: 0;
+    padding-left: 5px;
+    margin-top: 5px;
 
+    font-weight: bold;
     display: flex;
     flex-direction: column;
     gap: 5px;
 }
 
-.section-title,
+.section-title {
+
+    padding-top: 5px;
+    flex-shrink: 0;
+    font-size: 18px;
+
+}
+
+
 .red-divider,
 .green-divider,
 .purple-divider {
@@ -1310,6 +1413,28 @@ button:focus {
 
 }
 
+.filter-check {
+
+    background-color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+
+    padding-top: 5px;
+
+    border: 2px solid #286BE1;
+    height: 23px;
+    width: 23px;
+
+    transition: transform 0.15s ease;
+
+}
+
+.filter-check.clicked-check-button {
+    background-color: #286BE1; 
+    border: 2px solid #286BE1;
+    color: white;
+}
+
 .afternoon-check.clicked-check-button {
     background-color: #1BBF5A;
     border: 2px solid #1BBF5A;
@@ -1352,5 +1477,17 @@ button:focus {
 
     color: black;
     font-size: 15px;
+
+}
+
+.filtered-item {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex-direction: column;
+
+    padding-left: 5px;
+
 
 }

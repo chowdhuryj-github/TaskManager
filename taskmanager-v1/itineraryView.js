@@ -36,7 +36,7 @@ async function setUpItineraryView(container) {
     // the white box that holds the title
     const whiteBox = document.createElement("div");
     whiteBox.classList.add("white-box-two");
-    whiteBox.textContent = "Itinerary View";
+    whiteBox.textContent = "My Itinerary View";
 
     // consts of the morning, afternoon and evening tasks
     const allDiv = document.createElement("div");
@@ -44,7 +44,7 @@ async function setUpItineraryView(container) {
 
     const morningDiv = document.createElement("div");
     const title = document.createElement("div");
-    title.textContent = "Morning Itinerary";
+    title.textContent = "My Morning Itinerary";
     title.classList.add("section-title");
 
     morningDiv.append(title);
@@ -66,7 +66,7 @@ async function setUpItineraryView(container) {
 
 
     const afternoonDiv = document.createElement("div");
-    afternoonDiv.textContent = "Afternoon Itinerary";
+    afternoonDiv.textContent = "My Afternoon Itinerary";
     afternoonDiv.classList.add("afternoon-div");
 
     const greenDivider = document.createElement("hr");
@@ -85,7 +85,7 @@ async function setUpItineraryView(container) {
 
 
     const eveningDiv = document.createElement("div");
-    eveningDiv.textContent = "Evening Itinerary";
+    eveningDiv.textContent = "My Evening Itinerary";
     eveningDiv.classList.add("evening-div");
 
     const purpleDivider = document.createElement("hr");

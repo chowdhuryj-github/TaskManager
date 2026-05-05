@@ -272,6 +272,7 @@ function createTaskItem(tasksContainer) {
     importanceButton.addEventListener("click", () => {
         current = (current + 1) % levels.length;
         importanceButton.textContent = levels[current];
+        window.saveData();
     });
 
     // remove the item
