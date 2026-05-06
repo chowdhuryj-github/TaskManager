@@ -367,6 +367,30 @@ html body {
 
 }
 
+.toggle-controls-button {
+
+    font-family: "Happy Monkey", sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #E67E22;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    font-weight: bold;
+    color: #A65E2E;
+    font-size: 14px;  
+
+    transition: transform 0.2s ease;  
+    line-height: 1;
+
+}
+
 .importance-one-button,
 .importance-two-button,
 .importance-three-button {
@@ -437,16 +461,22 @@ html body {
 .importance-button:hover,
 .importance-one-button:hover,
 .importance-two-button:hover,
-.importance-three-button:hover {
-    transform: scale(1.1);
+.importance-three-button:hover,
+.toggle-hide-button:hover,
+.toggle-controls-button:hover {
+    transform: scale(0.95);
 }
 
 .importance-button:active,
 .importance-one-button:active,
 .importance-two-button:active,
-.importance-three-button:active {
+.importance-three-button:active,
+.toggle-hide-button:active,
+.toggle-controls-button:active {
     transform: scale(0.95);
 }
+
+
 
 .task-box {
 
@@ -534,6 +564,75 @@ html body {
     margin: 10px 0;
 }
 
+
+
+.toggle-hide-button {
+
+    margin-left: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    border: 2px solid #F4D35E;
+    border-radius: 15px;
+    
+    height: 23px;
+    width: 23px;
+
+    color: #000000;
+    font-size: 14px;  
+    font-weight: bold;
+
+    transition: transform 0.2s ease;  
+    line-height: 1;
+
+
+}
+
+.controls-div {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+
+    max-width: 0;          
+    overflow: hidden;
+
+    gap: 2px;
+
+    opacity: 0;
+    transform: translateX(10px);  
+    pointer-events: none;
+
+    transition: 
+        opacity 0.4s ease,
+        transform 0.4s ease,
+        max-width 0.4s ease;
+}
+
+.controls-div button {
+    opacity: 0;
+    transform: translateX(5px);
+    transition: 
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.controls-div.show button {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.controls-div.show {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+
+    max-width: 200px;
+}
+
 .add-item-button {
 
     display: inline-flex;
@@ -544,7 +643,6 @@ html body {
     border: none;
     border-radius: 10px;
 
-    margin-left: auto;
     color: #FFFFFF;
     font-size: 15px; 
     font-weight: bold; 
@@ -568,15 +666,24 @@ html body {
 }
 
 .tasks-container {
-
     display: flex;
-    align-items: flex-start;
-    justify-content: flex-start;
     flex-direction: column;
     gap: 5px;
     width: 100%;
 
+    max-height: 500px;
+    overflow: hidden;
+
+    transition: 
+        max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s ease;
 }
+
+.tasks-container.collapsed {
+    max-height: 0;
+    opacity: 0;
+}
+
 
 .task-div {
 
@@ -1029,7 +1136,7 @@ html body {
 }
 
 .remove-item-button:hover {
-    transform: scale(1.1);
+    transform: scale(0.95);
 }
 
 .remove-item-button:active {
@@ -1039,9 +1146,8 @@ html body {
 
 
 [contenteditable="true"]:focus {
-    padding: 3px;
-    outline: 2px solid #F4D35E;  
-    border-radius: 5px;
+    outline: none;
+    border: none;
 }
 
 .footer {
@@ -1144,6 +1250,8 @@ button:focus {
 .item-text {
     font-size: 15px;
     flex: 1;
+    min-width: 0;
+    caret-color: black;
 }
 
 .strikethrough {

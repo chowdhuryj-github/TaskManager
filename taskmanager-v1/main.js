@@ -18,13 +18,13 @@ if (!gotTheLock) {
 function createWindow() {
 
     win = new BrowserWindow({
-    width: 430,
+    width: 450,
     height: 750,
     frame: false,
     resizable: false,
     fullscreenable: false,
     maximizable: false,
-    icon: path.join(__dirname, 'icon.jpg'),
+    icon: path.join(__dirname, 'icon.ico'),
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false
@@ -33,8 +33,8 @@ function createWindow() {
 
   // removing the unnecessary navigation bar
   Menu.setApplicationMenu(null);
-
   win.loadFile('index.html');
+
 }
 
 app.whenReady().then(createWindow);

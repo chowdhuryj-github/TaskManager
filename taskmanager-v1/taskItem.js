@@ -20,6 +20,23 @@ function createTaskItem(tasksContainer) {
     const noteWrapper = document.createElement("div");
     noteWrapper.classList.add("note-wrapper");
 
+    // a div to store the note, tag and importance button
+    const controlsDiv = document.createElement("div");
+    controlsDiv.classList.add("controls-div");
+
+    // mechanism to make that div appear and disappear
+    const toggleControlsButton = document.createElement("button");
+    toggleControlsButton.classList.add("toggle-controls-button");
+    toggleControlsButton.textContent = "<";
+
+    toggleControlsButton.addEventListener("click", () => {
+        controlsDiv.classList.toggle("show");
+
+        const isShown = controlsDiv.classList.contains("show");
+        toggleControlsButton.textContent = isShown ? ">" : "<";
+    });
+
+
     // plus button to allow user to create tags
     const addTagButton = document.createElement("button");
     addTagButton.textContent = "+";
@@ -294,7 +311,7 @@ function createTaskItem(tasksContainer) {
     itemText.classList.add("item-text");
     itemText.style.overflow = "hidden";
     itemText.style.whiteSpace = "nowrap";
-    itemText.style.textOverflow = "clip";
+    itemText.style.textOverflow = "ellipsis";
     itemText.style.maxWidth = "1000px";
 
     // prevent user from adding new lines
@@ -336,10 +353,15 @@ function createTaskItem(tasksContainer) {
 
     itemDiv.appendChild(checkButton);
     itemDiv.appendChild(itemText);
-    itemDiv.appendChild(noteButton);
-    itemDiv.appendChild(tagButton);
-    itemDiv.appendChild(timeButton);
-    itemDiv.appendChild(importanceButton);
+
+    controlsDiv.appendChild(noteButton);
+    controlsDiv.appendChild(tagButton);
+    controlsDiv.appendChild(timeButton);
+    controlsDiv.appendChild(importanceButton);
+
+    itemDiv.appendChild(controlsDiv);
+
+    itemDiv.appendChild(toggleControlsButton);
     itemDiv.appendChild(removeItemButton);
     taskDiv.append(itemDiv);
     taskDiv.append(tagDiv);

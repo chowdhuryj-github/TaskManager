@@ -9,6 +9,11 @@ function createTaskGroup(container) {
     removeButton.textContent = "-";
     removeButton.classList.add("remove-button");
 
+    // a toggle hide button
+    const toggleHideButton = document.createElement("button");
+    toggleHideButton.textContent = "/";
+    toggleHideButton.classList.add("toggle-hide-button");
+
     // a create task item button
     const addItemButton = document.createElement("button");
     addItemButton.textContent = "Add";
@@ -53,6 +58,17 @@ function createTaskGroup(container) {
     });
 
 
+    // hide all items in a collection
+    let isHidden = false;
+
+    toggleHideButton.addEventListener("click", () => {
+        isHidden = !isHidden;
+
+        tasksContainer.classList.toggle("collapsed");
+        toggleHideButton.textContent = isHidden ? "\\" : "/";
+    });
+
+
     // event listener for the remove button
     removeButton.addEventListener("click", () => {
         taskBox.classList.add("removing");
@@ -81,6 +97,7 @@ function createTaskGroup(container) {
     // adding things up all together
     headerDiv.appendChild(removeButton);
     headerDiv.appendChild(text);
+    headerDiv.appendChild(toggleHideButton);
     headerDiv.appendChild(addItemButton);
 
     taskBox.appendChild(headerDiv);
