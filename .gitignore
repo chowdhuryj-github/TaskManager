@@ -1,2 +1,9 @@
 
 node_modules/
+dist/
+
+taskmanager-v1/node_modules/
+taskmanager-v1/dist/
+
+taskmanager-v2/node_modules/
+taskmanager-v2/dist/
