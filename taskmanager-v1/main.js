@@ -24,7 +24,7 @@ function createWindow() {
     resizable: false,
     fullscreenable: false,
     maximizable: false,
-    icon: path.join(__dirname, 'icon.ico'),
+    icon: path.join(__dirname, 'favicon.ico'),
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false

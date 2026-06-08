@@ -1,11 +1,3 @@
 
 node_modules/
 dist/
-userdata/
-
-taskmanager-v1/node_modules/
-taskmanager-v1/dist/
-
-taskmanager-v2/node_modules/
-taskmanager-v2/dist/
-taskmanager-v2/userdata/
