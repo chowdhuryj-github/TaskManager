@@ -89,6 +89,7 @@ function createTaskItem(tasksContainer) {
         removeTagButton.classList.add("remove-tag-button");
 
         tag.addEventListener("click", () => {
+            tag.spellcheck = false;
             tag.contentEditable = true;
             tag.focus();
         });
@@ -106,6 +107,7 @@ function createTaskItem(tasksContainer) {
         noteWrapper.style.display = "flex";
 
         const noteText = document.createElement("span");
+        noteText.spellcheck = false;
         noteText.classList.add("note-text");
         noteText.textContent = "New Note";
 
@@ -346,6 +348,7 @@ function createTaskItem(tasksContainer) {
 
     itemText.addEventListener("click", () => {
         if (!itemText.classList.contains("strikethrough")) {
+            itemText.spellcheck = false;
             itemText.contentEditable = true;
             itemText.focus();
         }

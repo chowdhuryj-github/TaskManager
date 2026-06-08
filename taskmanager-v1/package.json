@@ -1,6 +1,6 @@
 
 {
-  "name": "taskmanager-v1",
+  "name": "momentum-v1",
   "version": "1.0.0",
   "description": "Task Manager App",
   "main": "main.js",
@@ -14,7 +14,7 @@
   "type": "commonjs",
   "build": {
     "appId": "com.taskmanager.app",
-    "productName": "TaskManager",
+    "productName": "Momentum",
     "directories": {
       "output": "dist"
     },
@@ -23,7 +23,7 @@
     ],
     "win": {
       "target": "nsis",
-      "icon": "icon.ico"
+      "icon": "favicon.ico"
     }
   },
   "devDependencies": {
